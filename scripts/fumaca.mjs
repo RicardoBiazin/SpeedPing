@@ -241,9 +241,9 @@ try {
   }
 
   // O `vite preview` não roda as Functions do Netlify: o 404 de /api/turn é esperado (a tela mostra
-  // "perda indisponível"). No site publicado ou no `netlify dev`, ele não pode aparecer.
+  // "perda indisponível"). O 503 vale enquanto o site não tem CF_TURN_KEY_ID/CF_TURN_API_TOKEN.
   const emPreview = /^http:\/\/localhost:4181\//.test(URL_APP);
-  for (let i = erros.length - 1; i >= 0; i--) if (emPreview && /404/.test(erros[i]) && /\/api\/turn/.test(erros[i])) erros.splice(i, 1);
+  for (let i = erros.length - 1; i >= 0; i--) if (/\/api\/turn/.test(erros[i]) && ((emPreview && /404/.test(erros[i])) || /503/.test(erros[i]))) erros.splice(i, 1);
   const csp = erros.filter((e) => /Content Security Policy|Refused|Permissions policy/.test(e));
   ok(csp.length === 0, `sem violação de CSP/permissão${csp.length ? ": " + csp.join(" | ") : ""}`);
   const outros = erros.filter((e) => !csp.includes(e));
