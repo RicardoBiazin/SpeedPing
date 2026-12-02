@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { gerarCredencial, limparUrls, VALIDADE_S, type Pedido } from "../src/turn/nucleo.ts";
+import {
+  gerarCredencial, LIMITE_DIA, LIMITE_IP_HORA, limparUrls, VALIDADE_S, type Contador, type Pedido,
+} from "../src/turn/nucleo.ts";
 
 const ENV = { CF_TURN_KEY_ID: "abcdef1234567890abcdef", CF_TURN_API_TOKEN: "token-secreto" };
 const SITE = "https://speedping.biazin.com.br";
@@ -87,4 +89,97 @@ test("limparUrls", () => {
   assert.deepEqual(limparUrls("turn:a:3478"), ["turn:a:3478"]);
   assert.deepEqual(limparUrls(["turn:a:53", "turn:a:53?transport=udp", "turn:a:5349"]), ["turn:a:5349"]);
   assert.deepEqual(limparUrls(null), []);
+});
+
+function contadorEmMemoria(inicial: Record<string, number> = {}) {
+  const m = new Map(Object.entries(inicial));
+  const c: Contador = {
+    ler: async (k) => m.get(k) ?? 0,
+    gravar: async (k, v) => void m.set(k, v),
+  };
+  return { c, m };
+}
+
+const IP = "200.1.2.3";
+const AGORA = new Date("2026-12-02T15:30:00Z");
+
+test("validade da credencial é curta (60 s)", () => {
+  assert.equal(VALIDADE_S, 60);
+});
+
+test("limites: cada credencial soma 1 no dia e 1 no IP, e o IP vai só como hash", async () => {
+  const { f } = cloudflare(BOA);
+  const { c, m } = contadorEmMemoria();
+  const r = await gerarCredencial(ENV, pedido({ ip: IP, agora: AGORA }), f, c);
+  assert.equal(r.status, 200);
+  const chaves = [...m.keys()];
+  assert.equal(m.get("dia:2026-12-02"), 1);
+  const ipChave = chaves.find((k) => k.startsWith("ip:"))!;
+  assert.match(ipChave, /^ip:[0-9a-f]{16}:2026-12-02T15$/);
+  assert.ok(!chaves.join().includes(IP), "o IP em claro não é guardado");
+  assert.equal(m.get(ipChave), 1);
+});
+
+test("teto diário: no limite recusa com 503 e não chama a Cloudflare", async () => {
+  const { f, chamadas } = cloudflare(BOA);
+  const { c } = contadorEmMemoria({ "dia:2026-12-02": LIMITE_DIA });
+  const r = await gerarCredencial(ENV, pedido({ ip: IP, agora: AGORA }), f, c);
+  assert.equal(r.status, 503);
+  assert.equal((r.corpo as { motivo: string }).motivo, "limite-diario");
+  assert.equal(chamadas.length, 0);
+  // Um abaixo do teto ainda passa, e então fecha.
+  const { c: c2 } = contadorEmMemoria({ "dia:2026-12-02": LIMITE_DIA - 1 });
+  assert.equal((await gerarCredencial(ENV, pedido({ ip: IP, agora: AGORA }), f, c2)).status, 200);
+  assert.equal((await gerarCredencial(ENV, pedido({ ip: IP, agora: AGORA }), f, c2)).status, 503);
+});
+
+test("o teto diário zera no dia seguinte", async () => {
+  const { f } = cloudflare(BOA);
+  const { c } = contadorEmMemoria({ "dia:2026-12-02": LIMITE_DIA });
+  const r = await gerarCredencial(ENV, pedido({ ip: IP, agora: new Date("2026-12-03T00:00:01Z") }), f, c);
+  assert.equal(r.status, 200);
+});
+
+test("limite por IP: 10 por hora, 429, outro IP e a hora seguinte passam", async () => {
+  const { f } = cloudflare(BOA);
+  const { c } = contadorEmMemoria();
+  for (let i = 0; i < LIMITE_IP_HORA; i++) assert.equal((await gerarCredencial(ENV, pedido({ ip: IP, agora: AGORA }), f, c)).status, 200, `#${i + 1}`);
+  const r = await gerarCredencial(ENV, pedido({ ip: IP, agora: AGORA }), f, c);
+  assert.equal(r.status, 429);
+  assert.equal((r.corpo as { motivo: string }).motivo, "limite-ip");
+  assert.equal((await gerarCredencial(ENV, pedido({ ip: "200.9.9.9", agora: AGORA }), f, c)).status, 200, "outro IP");
+  assert.equal((await gerarCredencial(ENV, pedido({ ip: IP, agora: new Date("2026-12-02T16:00:00Z") }), f, c)).status, 200, "hora seguinte");
+});
+
+test("recusa por limite não gasta o contador do IP nem do dia", async () => {
+  const { f } = cloudflare(BOA);
+  const { c, m } = contadorEmMemoria({ "dia:2026-12-02": LIMITE_DIA });
+  await gerarCredencial(ENV, pedido({ ip: IP, agora: AGORA }), f, c);
+  assert.equal(m.get("dia:2026-12-02"), LIMITE_DIA);
+  assert.equal([...m.keys()].filter((k) => k.startsWith("ip:")).length, 0);
+});
+
+test("sem IP, vale só o teto diário", async () => {
+  const { f } = cloudflare(BOA);
+  const { c, m } = contadorEmMemoria();
+  assert.equal((await gerarCredencial(ENV, pedido({ ip: null, agora: AGORA }), f, c)).status, 200);
+  assert.deepEqual([...m.keys()], ["dia:2026-12-02"]);
+});
+
+test("contador quebrado: falha fechada (503), sem emitir credencial", async () => {
+  const { f, chamadas } = cloudflare(BOA);
+  const quebrado: Contador = { ler: async () => { throw new Error("blobs fora"); }, gravar: async () => {} };
+  const r = await gerarCredencial(ENV, pedido({ ip: IP, agora: AGORA }), f, quebrado);
+  assert.equal(r.status, 503);
+  assert.equal((r.corpo as { motivo: string }).motivo, "contador");
+  assert.equal(chamadas.length, 0);
+});
+
+test("o contador só entra depois das checagens de método, origem e variáveis", async () => {
+  const { f } = cloudflare(BOA);
+  const { c, m } = contadorEmMemoria();
+  await gerarCredencial(ENV, pedido({ metodo: "GET" }), f, c);
+  await gerarCredencial(ENV, pedido({ origem: "https://outro.site" }), f, c);
+  await gerarCredencial({}, pedido(), f, c);
+  assert.equal(m.size, 0);
 });

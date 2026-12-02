@@ -71,3 +71,10 @@ test("buscarServidoresIce pede por POST e sem cache", async () => {
   assert.equal(init?.method, "POST");
   assert.equal(init?.cache, "no-store");
 });
+
+test("buscarServidoresIce: 429 e os 503 com motivo viram erros com mensagem clara", async () => {
+  await assert.rejects(buscarServidoresIce(undefined, fingir(429, { motivo: "limite-ip" })), /1 hora/);
+  await assert.rejects(buscarServidoresIce(undefined, fingir(503, { motivo: "limite-diario" })), /limite diário/);
+  await assert.rejects(buscarServidoresIce(undefined, fingir(503, { motivo: "contador" })), /indisponível/);
+  assert.equal(await buscarServidoresIce(undefined, fingir(503, { erro: "Servidor TURN não configurado." })), null);
+});

@@ -2,7 +2,7 @@
 
 Teste de velocidade da internet que roda no navegador. Mede **download e upload** (várias conexões ao mesmo tempo), **ping**, **jitter** e **perda de pacotes**, em **1 a 3 locais** à escolha, mostra o IP público, o provedor e o servidor usado, e guarda **histórico** com **exportação** em CSV e JSON.
 
-Versão atual: **0.1.0**. Código aberto, licença MIT.
+Versão atual: **0.1.1**. Código aberto, licença MIT.
 
 ## O que mede
 
@@ -47,7 +47,7 @@ Variáveis do site:
 | `CF_TURN_KEY_ID`, `CF_TURN_API_TOKEN` | opcionais (secret): chave TURN da Cloudflare (Realtime > TURN Server). Sem elas a perda de pacotes aparece como "indisponível" e o resto funciona |
 | `REDIRECIONAR_DOMINIO` | `1` depois que o domínio próprio estiver no ar |
 
-O TURN da Cloudflare custa US$ 0,05 por GB depois dos primeiros 1.000 GB; um teste de perda gasta cerca de 50 KB.
+O TURN da Cloudflare dá 1.000 GB por mês e cobra US$ 0,05 por GB depois disso; um teste de perda gasta cerca de 80 KB. Como não encontrei teto de gasto nem alerta no painel da Cloudflare, a função `/api/turn` limita sozinha (contadores no Netlify Blobs): **2.000 credenciais por dia** (UTC) no total e **10 por hora por IP**, com credenciais de **60 s**. Passou do teto, a tela mostra o motivo e o resto do teste segue. Os contadores não são atômicos, então o teto é aproximado; se o contador falhar, a função recusa (falha fechada). Para mudar os limites, edite `LIMITE_DIA` e `LIMITE_IP_HORA` em `src/turn/nucleo.ts`.
 
 ## Visibilidade para agentes de IA
 

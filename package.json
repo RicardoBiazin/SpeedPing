@@ -1,7 +1,7 @@
 {
   "name": "speedping",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "SpeedPing: mede download, upload, ping, jitter e perda de pacotes no navegador, em 1 a 3 locais à escolha, com histórico e exportação.",
   "license": "MIT",
   "type": "module",
@@ -17,5 +17,8 @@
     "@types/node": "24.19.0",
     "typescript": "7.0.2",
     "vite": "8.3.1"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.12"
   }
 }

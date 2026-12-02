@@ -130,7 +130,13 @@ export async function medirPerda(o: OpcoesPerda): Promise<ResultadoPerda> {
  */
 export async function buscarServidoresIce(sinal?: AbortSignal, buscar: typeof fetch = fetch): Promise<RTCIceServer[] | null> {
   const r = await buscar("/api/turn", { method: "POST", cache: "no-store", signal: sinal });
-  if (r.status === 503) return null;
+  if (r.status === 429) throw new Error("Muitos testes de perda de pacotes seguidos neste endereço. Tente de novo em 1 hora.");
+  if (r.status === 503) {
+    const j = (await r.json().catch(() => ({}))) as { motivo?: string };
+    if (j.motivo === "limite-diario") throw new Error("O limite diário do teste de perda de pacotes foi atingido. Tente amanhã.");
+    if (j.motivo === "contador") throw new Error("O teste de perda de pacotes está indisponível no momento.");
+    return null;
+  }
   if (!r.ok) throw new Error(`O site respondeu ${r.status} ao pedir o servidor TURN.`);
   const j = (await r.json()) as { iceServers?: unknown };
   const lista = Array.isArray(j.iceServers) ? j.iceServers : j.iceServers ? [j.iceServers] : [];
