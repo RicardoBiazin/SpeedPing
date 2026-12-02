@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de privacidade · SpeedPing</title>
+  <meta name="description" content="O que o SpeedPing guarda, o que os serviços de teste (Cloudflare, M-Lab e ipinfo.io) veem e como apagar seus dados.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://speedping.biazin.com.br/privacidade/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/sobre/sobre.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="/sobre/"><img src="/favicon.svg" alt="" width="28" height="28"> SpeedPing</a>
+    <nav><a href="/">Abrir o SpeedPing</a> · <a href="https://github.com/RicardoBiazin/SpeedPing">Código no GitHub</a></nav>
+  </header>
+  <main>
+    <section>
+      <h1>Política de privacidade</h1>
+      <p class="lead">Atualizada em 02/12/2026 (SpeedPing 0.1.0).</p>
+      <p>O SpeedPing mede a sua conexão no seu próprio navegador. O site <strong>não tem cadastro, não usa cookies de rastreamento e não guarda os seus resultados em servidor</strong>.</p>
+    </section>
+
+    <section>
+      <h2>O que fica no seu navegador</h2>
+      <p>O histórico dos testes (data, rede, resultados por local), as suas preferências (locais, duração, conexões), o aceite do aviso da M-Lab e a contagem diária de testes da M-Lab ficam no <code>localStorage</code> do seu navegador. Nada disso é enviado ao SpeedPing. Você apaga tudo pelo botão <em>Limpar histórico</em> ou limpando os dados do site no navegador.</p>
+    </section>
+
+    <section>
+      <h2>O que os serviços de teste veem</h2>
+      <p>Para medir a velocidade, o seu navegador se conecta direto a serviços de terceiros, e eles enxergam o seu endereço IP, como em qualquer site:</p>
+      <dl>
+        <dt>Cloudflare (speed.cloudflare.com e Cloudflare Realtime TURN)</dt>
+        <dd>Recebe o tráfego do teste de velocidade e do teste de perda de pacotes. Devolve ao navegador o seu IP, o ASN e a cidade aproximada. Política: cloudflare.com/privacypolicy.</dd>
+        <dt>Measurement Lab, M-Lab (locate.measurementlab.net e servidores *.measurement-lab.org)</dt>
+        <dd>Só é usado quando você escolhe um local da M-Lab. <strong>A M-Lab coleta e publica, em um banco de dados aberto, os resultados dos testes e o endereço IP de quem testou.</strong> O SpeedPing pede o seu aceite antes do primeiro teste e não acrescenta nenhuma coleta de dados própria aos testes da M-Lab. Política: measurementlab.net/privacy. A M-Lab pede no máximo 40 testes por dia por pessoa, e o SpeedPing conta e respeita esse limite neste navegador.</dd>
+        <dt>ipinfo.io</dt>
+        <dd>Informa o nome do seu provedor de internet a partir do IP. Política: ipinfo.io/privacy-policy.</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>O que o servidor do SpeedPing registra</h2>
+      <p>O site é hospedado no Netlify, que mantém registros técnicos de acesso (como IP e horário) para operar e proteger o serviço. Uma função do site gera credenciais temporárias (5 minutos) para o teste de perda de pacotes; ela não guarda o IP nem os resultados. Uma verificação anti-robô roda no navegador e grava apenas um cookie técnico assinado (<code>sp_passe</code>, 7 dias), sem identificar você. O site pode usar o Cloudflare Web Analytics, que mede visitas sem cookies e sem rastrear pessoas.</p>
+    </section>
+
+    <section>
+      <h2>Contato e código</h2>
+      <p>Dúvidas ou pedidos: abra uma <a href="https://github.com/RicardoBiazin/SpeedPing/issues">issue no GitHub</a> ou procure o autor em <a href="https://biazin.com.br/">biazin.com.br</a>. O código é aberto (MIT) e pode ser conferido por qualquer pessoa.</p>
+    </section>
+  </main>
+  <p class="rodape">SpeedPing · por <a href="https://biazin.com.br/">Ricardo Biazin</a> · código aberto (MIT)</p>
+</body>
+</html>

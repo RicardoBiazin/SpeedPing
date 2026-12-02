@@ -1,0 +1,18 @@
+# SpeedPing
+
+> Teste de velocidade da internet que roda no navegador, de código aberto (MIT). Mede download e upload (várias conexões ao mesmo tempo), ping, jitter e perda de pacotes, em 1 a 3 locais à escolha (ponto mais próximo da Cloudflare e servidores do M-Lab em estados do Brasil e outros países). Mostra o IP público, o provedor e o servidor usado, guarda histórico no próprio navegador e exporta em CSV e JSON. Criado por Ricardo Biazin (biazin.com.br).
+
+O aplicativo é protegido contra robôs, então a descrição completa está na página de apresentação.
+
+## Apresentação
+
+- [SpeedPing: apresentação e recursos](https://speedping.biazin.com.br/sobre/): o que o teste mede, de onde vêm os servidores e como funciona.
+- [Política de privacidade](https://speedping.biazin.com.br/privacidade/): o que fica guardado e o que os serviços de teste veem.
+
+## Código
+
+- [Código-fonte](https://github.com/RicardoBiazin/SpeedPing): licença MIT.
+
+## Autor
+
+- Ricardo Biazin, RVJV Soluções Corporativas (Florianópolis/SC). [LinkedIn](https://www.linkedin.com/in/ricardo-biazin/). [Outras ferramentas gratuitas](https://biazin.com.br/).

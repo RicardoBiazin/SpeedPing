@@ -1,0 +1,11 @@
+# Ambiente
+node_modules/
+.env
+.env.*
+
+# Build
+dist/
+.netlify/
+
+# Fumaça
+*.log

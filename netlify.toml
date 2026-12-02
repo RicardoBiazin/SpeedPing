@@ -1,0 +1,41 @@
+# SpeedPing no Netlify: site estático + Edge Function do portão anti-robô + uma Function
+# (/api/turn) que gera a credencial TURN da Cloudflare para o teste de perda de pacotes.
+# Nenhum resultado de teste passa pelo servidor: tudo é medido no navegador do visitante.
+#
+# Variáveis no painel do Netlify:
+#   PORTAO_SEGREDO        (obrigatória; sem ela o site responde 500 de propósito)
+#   CF_TURN_KEY_ID        (opcional) ID da chave TURN: Cloudflare > Realtime > TURN Server
+#   CF_TURN_API_TOKEN     (opcional, secret) token dessa chave. Sem as duas, a perda de pacotes
+#                          aparece como "indisponível" e o resto do teste funciona normalmente.
+#   REDIRECIONAR_DOMINIO  ("1" depois que speedping.biazin.com.br estiver no ar:
+#                          o endereço .netlify.app passa a redirecionar com 301)
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# O portão também põe o X-Robots-Tag noindex em tudo que deixa passar, menos nos
+# livres (robots.txt, sitemap.xml, ícones, a landing /sobre/ e a /privacidade/).
+[[edge_functions]]
+  function = "portao"
+  path = "/*"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://speed.cloudflare.com https://locate.measurementlab.net wss://*.measurement-lab.org https://ipinfo.io https://cloudflareinsights.com; img-src 'self' data:; style-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), display-capture=()"
+    Cross-Origin-Opener-Policy = "same-origin"
+    Strict-Transport-Security = "max-age=31536000"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teste de velocidade com ping, jitter e perda de pacotes · SpeedPing</title>
+  <meta name="description" content="Teste de velocidade da internet grátis: download, upload, ping, jitter e perda de pacotes em até 3 locais à sua escolha, com histórico e exportação em CSV. Roda no navegador, sem cadastro.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://speedping.biazin.com.br/sobre/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/sobre/sobre.css">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="SpeedPing">
+  <meta property="og:title" content="Teste de velocidade com ping, jitter e perda de pacotes · SpeedPing">
+  <meta property="og:description" content="Mede download, upload, ping, jitter e perda de pacotes em até 3 locais à sua escolha. Grátis, no navegador, com histórico e exportação.">
+  <meta property="og:url" content="https://speedping.biazin.com.br/sobre/">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "SpeedPing",
+        "url": "https://speedping.biazin.com.br/",
+        "description": "Teste de velocidade da internet no navegador: download, upload, ping, jitter e perda de pacotes em 1 a 3 locais à escolha, com histórico e exportação em CSV e JSON.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Qualquer sistema com navegador moderno (Chrome, Edge, Firefox, Safari)",
+        "browserRequirements": "Requer JavaScript, WebSocket e WebRTC",
+        "softwareVersion": "0.1.0",
+        "inLanguage": "pt-BR",
+        "isAccessibleForFree": true,
+        "license": "https://opensource.org/licenses/MIT",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" },
+        "author": { "@type": "Person", "name": "Ricardo Biazin", "url": "https://biazin.com.br/" },
+        "sameAs": ["https://github.com/RicardoBiazin/SpeedPing"]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "O SpeedPing é grátis?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sim. É grátis, sem cadastro e com código aberto (licença MIT)." }
+          },
+          {
+            "@type": "Question",
+            "name": "Como o SpeedPing mede a perda de pacotes no navegador?",
+            "acceptedAnswer": { "@type": "Answer", "text": "O navegador não envia ICMP, então o teste usa um canal de dados WebRTC não confiável, que viaja por UDP e não retransmite pacotes. Pacotes numerados passam por um servidor TURN da Cloudflare e voltam para a mesma página; o que não chega é perda. Mede o caminho até a borda da Cloudflare mais próxima." }
+          },
+          {
+            "@type": "Question",
+            "name": "O que é jitter e qual valor é bom?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Jitter é a oscilação do ping ao longo do teste. Acima de 30 ms a conexão fica instável e atrapalha jogos online e videochamadas." }
+          },
+          {
+            "@type": "Question",
+            "name": "Posso testar em mais de um local?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sim, de 1 a 3 locais por teste: o ponto mais próximo da Cloudflare e servidores do Measurement Lab (M-Lab) em qualquer estado do Brasil e em vários países. Os locais rodam um depois do outro." }
+          },
+          {
+            "@type": "Question",
+            "name": "Meus resultados são enviados para algum servidor?",
+            "acceptedAnswer": { "@type": "Answer", "text": "O histórico fica só no seu navegador. O seu IP é visto pelos serviços que fazem o teste: Cloudflare, ipinfo.io e, se você escolher, o M-Lab, que publica os resultados dos testes dele, inclusive o IP." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="/sobre/"><img src="/favicon.svg" alt="" width="28" height="28"> SpeedPing</a>
+    <nav><a href="/privacidade/">Privacidade</a> · <a href="https://github.com/RicardoBiazin/SpeedPing">Código no GitHub</a></nav>
+  </header>
+  <main>
+    <section class="destaque">
+      <h1>Teste de velocidade com ping, jitter e perda de pacotes</h1>
+      <p class="lead">Meça a sua internet em até 3 locais à sua escolha. Grátis, no navegador, sem cadastro.</p>
+      <p><a class="botao grande" href="/">Abrir o SpeedPing</a></p>
+    </section>
+
+    <section>
+      <h2>O que o SpeedPing mede</h2>
+      <dl>
+        <dt>Velocidade de download e upload</dt>
+        <dd>Em megabits por segundo (Mbps), com várias conexões simultâneas para encher a linha e achar a capacidade real. Os primeiros segundos, em que o TCP ainda está acelerando, não entram na conta.</dd>
+        <dt>Latência (ping)</dt>
+        <dd>O tempo, em milissegundos, que um pacote leva para ir ao servidor e voltar.</dd>
+        <dt>Variação da latência (jitter)</dt>
+        <dd>A instabilidade do ping durante o teste. Acima de 30 ms a conexão oscila e atrapalha jogos e videochamadas.</dd>
+        <dt>Perda de pacotes</dt>
+        <dd>A porcentagem de pacotes que não chegam. O ideal é 0%: qualquer perda trava vídeo, jogo e chamada.</dd>
+        <dt>Identificação da rede</dt>
+        <dd>Mostra o seu IP público, o provedor de internet e a localização do servidor usado em cada teste.</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Recursos</h2>
+      <ul class="recursos">
+        <li>De 1 a 3 locais por teste: ponto mais próximo da Cloudflare e servidores do M-Lab em qualquer estado do Brasil e em vários países.</li>
+        <li>Alertas quando o jitter passa de 30 ms ou há perda de pacotes.</li>
+        <li>Histórico no próprio navegador, com filtros por período e local e gráfico no tempo.</li>
+        <li>Exportação em CSV (abre direto no Excel em português) e em JSON.</li>
+        <li>Código aberto (MIT), sem anúncios e sem cadastro.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Perguntas frequentes</h2>
+      <details>
+        <summary>O SpeedPing é grátis?</summary>
+        <p>Sim. É grátis, sem cadastro e com código aberto (licença MIT).</p>
+      </details>
+      <details>
+        <summary>Como o SpeedPing mede a perda de pacotes no navegador?</summary>
+        <p>O navegador não envia ICMP, então o teste usa um canal de dados WebRTC não confiável, que viaja por UDP e não retransmite pacotes. Pacotes numerados passam por um servidor TURN da Cloudflare e voltam para a mesma página; o que não chega é perda. Mede o caminho até a borda da Cloudflare mais próxima.</p>
+      </details>
+      <details>
+        <summary>O que é jitter e qual valor é bom?</summary>
+        <p>Jitter é a oscilação do ping ao longo do teste. Acima de 30 ms a conexão fica instável e atrapalha jogos online e videochamadas.</p>
+      </details>
+      <details>
+        <summary>Posso testar em mais de um local?</summary>
+        <p>Sim, de 1 a 3 locais por teste: o ponto mais próximo da Cloudflare e servidores do Measurement Lab (M-Lab) em qualquer estado do Brasil e em vários países. Os locais rodam um depois do outro.</p>
+      </details>
+      <details>
+        <summary>Meus resultados são enviados para algum servidor?</summary>
+        <p>O histórico fica só no seu navegador. O seu IP é visto pelos serviços que fazem o teste: Cloudflare, ipinfo.io e, se você escolher, o M-Lab, que publica os resultados dos testes dele, inclusive o IP. Veja a <a href="/privacidade/">política de privacidade</a>.</p>
+      </details>
+    </section>
+  </main>
+  <p class="rodape">SpeedPing · por <a href="https://biazin.com.br/">Ricardo Biazin</a> · código aberto (MIT)</p>
+</body>
+</html>
