@@ -2,7 +2,7 @@
 
 Teste de velocidade da internet que roda no navegador. Mede **download e upload** (várias conexões ao mesmo tempo), **ping**, **jitter** e **perda de pacotes**, em **1 a 3 locais** à escolha, mostra o IP público, o provedor e o servidor usado, e guarda **histórico** com **exportação** em CSV e JSON.
 
-Versão atual: **0.1.1**. Código aberto, licença MIT.
+Versão atual: **0.1.2**. Código aberto, licença MIT.
 
 ## O que mede
 

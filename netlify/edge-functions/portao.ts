@@ -30,7 +30,7 @@ const DOMINIO_ANTIGO = "speedping.netlify.app";
 // Livres sem cookie. A landing /sobre/ e a politica /privacidade/ (a M-Lab exige uma publica)
 // sao as unicas partes indexaveis do site: so' os arquivos exatos delas, nada de "/sobre/*"
 // (o app continua protegido).
-const LIVRES = /^\/(robots\.txt|llms\.txt|sitemap\.xml|favicon\.svg|favicon\.ico|sobre|sobre\/|sobre\/index\.html|sobre\/sobre\.css|privacidade|privacidade\/|privacidade\/index\.html)$/;
+const LIVRES = /^\/(robots\.txt|llms\.txt|sitemap\.xml|favicon\.svg|favicon\.ico|sobre|sobre\/|sobre\/index\.html|sobre\/sobre\.css|og\.png|privacidade|privacidade\/|privacidade\/index\.html)$/;
 
 // O X-Robots-Tag do app sai daqui, nao do netlify.toml: um cabecalho em "/*" la'
 // tambem cairia na /sobre/ e o Netlify nao deixa outra regra tirar o noindex.

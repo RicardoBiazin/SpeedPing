@@ -1,7 +1,7 @@
 {
   "name": "speedping",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "SpeedPing: mede download, upload, ping, jitter e perda de pacotes no navegador, em 1 a 3 locais à escolha, com histórico e exportação.",
   "license": "MIT",
   "type": "module",

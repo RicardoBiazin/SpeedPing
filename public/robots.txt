@@ -5,6 +5,7 @@ Allow: /sobre/
 Allow: /privacidade/
 Allow: /llms.txt
 Allow: /sitemap.xml
+Allow: /og.png
 Disallow: /
 
 User-agent: GPTBot
@@ -12,6 +13,7 @@ Allow: /sobre/
 Allow: /privacidade/
 Allow: /llms.txt
 Allow: /sitemap.xml
+Allow: /og.png
 Disallow: /
 
 User-agent: OAI-SearchBot
@@ -19,6 +21,7 @@ Allow: /sobre/
 Allow: /privacidade/
 Allow: /llms.txt
 Allow: /sitemap.xml
+Allow: /og.png
 Disallow: /
 
 User-agent: ChatGPT-User
@@ -26,6 +29,7 @@ Allow: /sobre/
 Allow: /privacidade/
 Allow: /llms.txt
 Allow: /sitemap.xml
+Allow: /og.png
 Disallow: /
 
 User-agent: ClaudeBot
@@ -33,6 +37,7 @@ Allow: /sobre/
 Allow: /privacidade/
 Allow: /llms.txt
 Allow: /sitemap.xml
+Allow: /og.png
 Disallow: /
 
 User-agent: Claude-SearchBot
@@ -40,6 +45,7 @@ Allow: /sobre/
 Allow: /privacidade/
 Allow: /llms.txt
 Allow: /sitemap.xml
+Allow: /og.png
 Disallow: /
 
 User-agent: Claude-User
@@ -47,6 +53,7 @@ Allow: /sobre/
 Allow: /privacidade/
 Allow: /llms.txt
 Allow: /sitemap.xml
+Allow: /og.png
 Disallow: /
 
 User-agent: PerplexityBot
@@ -54,6 +61,7 @@ Allow: /sobre/
 Allow: /privacidade/
 Allow: /llms.txt
 Allow: /sitemap.xml
+Allow: /og.png
 Disallow: /
 
 User-agent: Perplexity-User
@@ -61,6 +69,7 @@ Allow: /sobre/
 Allow: /privacidade/
 Allow: /llms.txt
 Allow: /sitemap.xml
+Allow: /og.png
 Disallow: /
 
 User-agent: Google-Extended
@@ -68,6 +77,7 @@ Allow: /sobre/
 Allow: /privacidade/
 Allow: /llms.txt
 Allow: /sitemap.xml
+Allow: /og.png
 Disallow: /
 
 User-agent: Applebot-Extended
@@ -75,6 +85,7 @@ Allow: /sobre/
 Allow: /privacidade/
 Allow: /llms.txt
 Allow: /sitemap.xml
+Allow: /og.png
 Disallow: /
 
 User-agent: Meta-ExternalAgent
@@ -82,6 +93,7 @@ Allow: /sobre/
 Allow: /privacidade/
 Allow: /llms.txt
 Allow: /sitemap.xml
+Allow: /og.png
 Disallow: /
 
 User-agent: CCBot
@@ -89,6 +101,7 @@ Allow: /sobre/
 Allow: /privacidade/
 Allow: /llms.txt
 Allow: /sitemap.xml
+Allow: /og.png
 Disallow: /
 
 User-agent: MistralAI-User
@@ -96,6 +109,7 @@ Allow: /sobre/
 Allow: /privacidade/
 Allow: /llms.txt
 Allow: /sitemap.xml
+Allow: /og.png
 Disallow: /
 
 Sitemap: https://speedping.biazin.com.br/sitemap.xml
